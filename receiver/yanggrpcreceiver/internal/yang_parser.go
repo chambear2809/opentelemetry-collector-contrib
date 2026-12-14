@@ -13,7 +13,10 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"sort"
 	"strings"
+
+	"go.uber.org/zap"
 )
 
 const (
@@ -72,7 +75,9 @@ type YANGModule struct {
 // YANGParser handles parsing of YANG modules to identify keyed elements
 type YANGParser struct {
 	modules           map[string]*YANGModule
-	moduleSources     map[string]yangModuleSource
+	moduleSources     map[string]string
+	moduleSourceLoads map[string]int
+	logger            *zap.Logger
 	nextModuleLoad    int
 	loadedModuleFiles int
 	walkedEntries     int
@@ -90,10 +95,16 @@ type yangModuleDirectory struct {
 }
 
 // NewYANGParser creates a new YANG parser instance
-func NewYANGParser() *YANGParser {
+func NewYANGParser(loggers ...*zap.Logger) *YANGParser {
+	logger := zap.NewNop()
+	if len(loggers) > 0 && loggers[0] != nil {
+		logger = loggers[0]
+	}
 	return &YANGParser{
-		modules:       make(map[string]*YANGModule),
-		moduleSources: make(map[string]yangModuleSource),
+		modules:           make(map[string]*YANGModule),
+		moduleSources:     make(map[string]string),
+		moduleSourceLoads: make(map[string]int),
+		logger:            logger,
 	}
 }
 
@@ -214,9 +225,17 @@ func (p *YANGParser) LoadBuiltinModules() {
 	}
 
 	p.modules[interfacesModule.Name] = interfacesModule
+	p.moduleSources[interfacesModule.Name] = "<builtin>"
+	p.moduleSourceLoads[interfacesModule.Name] = -1
 	p.modules[bgpModule.Name] = bgpModule
+	p.moduleSources[bgpModule.Name] = "<builtin>"
+	p.moduleSourceLoads[bgpModule.Name] = -1
 	p.modules[processCPUModule.Name] = processCPUModule
+	p.moduleSources[processCPUModule.Name] = "<builtin>"
+	p.moduleSourceLoads[processCPUModule.Name] = -1
 	p.modules[ospfModule.Name] = ospfModule
+	p.moduleSources[ospfModule.Name] = "<builtin>"
+	p.moduleSourceLoads[ospfModule.Name] = -1
 
 	log.Printf("Loaded %d builtin YANG modules", len(p.modules))
 }
@@ -534,6 +553,9 @@ func (p *YANGParser) extractYANGFromFiles(yangDir string, limits yangModuleLoadL
 		if err := p.inspectYANGModuleDirectory(directory, limits, load, &pendingDirectories); err != nil {
 			return err
 		}
+		sort.Slice(pendingDirectories, func(i, j int) bool {
+			return pendingDirectories[i].path > pendingDirectories[j].path
+		})
 	}
 	return nil
 }
@@ -614,11 +636,15 @@ func (p *YANGParser) inspectYANGModuleEntry(path string, info os.FileInfo, limit
 
 	module := p.parseYANGContent(string(content), filepath.Base(path))
 	if module != nil {
-		candidate := yangModuleSource{load: load, path: path}
-		current, exists := p.moduleSources[module.Name]
-		if !exists || candidate.load > current.load || (candidate.load == current.load && candidate.path > current.path) {
+		previous, exists := p.moduleSources[module.Name]
+		previousLoad := p.moduleSourceLoads[module.Name]
+		if !exists || load > previousLoad || (load == previousLoad && path > previous) {
+			if exists {
+				p.logger.Warn("Duplicate YANG module detected; overwriting existing module", zap.String("module", module.Name), zap.String("previous_path", previous), zap.String("new_path", path))
+			}
 			p.modules[module.Name] = module
-			p.moduleSources[module.Name] = candidate
+			p.moduleSources[module.Name] = path
+			p.moduleSourceLoads[module.Name] = load
 		}
 	}
 	return false, nil

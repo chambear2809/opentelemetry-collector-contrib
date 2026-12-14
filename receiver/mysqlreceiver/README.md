@@ -196,6 +196,96 @@ that statement on all versions. Truncation is controlled by
 [`performance_schema_max_sql_text_length`](https://dev.mysql.com/doc/refman/8.0/en/performance-schema-system-variables.html#sysvar_performance_schema_max_sql_text_length)
 (default 1024). Setting it to `4096` is recommended — see the requirements table below.
 
+### Splitting the execution plan onto its own event
+
+`db.server.top_query` and `db.server.query_sample` each carry the statement's execution plan in their
+`mysql.query_plan` attribute. The plan is the output of `EXPLAIN FORMAT=json`, a nested document with
+one object per table access, so it can dominate the record it travels on.
+
+Enabling `db.server.query_plan` reports the plan on a record of its own, where it can be filtered,
+routed or dropped independently of the query statistics and the session activity, and where an
+oversized plan does not take those with it when a batcher splits by size.
+
+It is disabled by default. It reports plans that `db.server.top_query` and `db.server.query_sample`
+already collect, so it adds no queries and needs no grants of its own, and enabling it without either
+of those events is a configuration error. Each of them contributes plans only while it is itself
+enabled.
+
+```yaml
+events:
+  db.server.top_query:
+    enabled: true
+  db.server.query_sample:
+    enabled: true
+  db.server.query_plan:   # both events above lose their mysql.query_plan
+    enabled: true
+```
+
+Both source events are then emitted **without** their `mysql.query_plan` attribute, and the plan is
+reported on `db.server.query_plan`, joined back via `mysql.query_plan.hash` and `db.namespace`. A
+statement with no plan available produces no record.
+
+`mysql.query_plan.source` holds the name of the event each plan was reported for, so one literal
+matches both the attribute and the record's event name in a routing rule, and plans from one source
+can be routed or dropped without touching the other. The two differ in cadence and volume: top query
+plans follow `top_query_collection.collection_interval` and are bounded by `top_query_count`, while
+sample plans follow the receiver's `collection_interval`.
+
+Several sessions can be running one statement when a sample scrape fires, and they share a plan, so
+sample plans are reported once per scrape rather than once per sample. Plans are identified by
+`db.namespace` and `mysql.query_plan.hash`, which means:
+
+- One digest executed in several databases produces one record per database, since the plan is
+  collected per database. `performance_schema.events_statements_summary_by_digest` is keyed on schema
+  and digest, so such a digest also produces one `db.server.top_query` record per database, and
+  `db.namespace` is what pairs each of those with its own plan.
+- `db.server.top_query` reports the database as the `schema_name` the statement was summarized under,
+  while `db.server.query_sample` reports the session's current database. For one statement these can
+  differ, so the same plan can appear under two `db.namespace` values across the two events.
+
+On MySQL 5.7 and MariaDB there is no `query_sample_text` to explain, so `db.server.top_query` has no
+plan to report on those versions (see the table under [Supported database
+versions](#supported-database-versions)) and enabling `db.server.query_plan` there reports sample
+plans only.
+
+### Blocking sessions
+
+`db.server.query_sample` reports which sessions a blocked session is waiting on, through
+`mysql.blocking.blocker.details`, `mysql.blocking.blocker.count` and the `mysql.blocking.lock.*` /
+`mysql.blocking.object.*` attributes. Only InnoDB row locks are covered.
+
+This requires **MySQL 8.0.14 or later**. It is never available on MariaDB, or on MySQL before
+8.0.14. On those versions the receiver reports blocking as *not measured* rather than as *not
+blocked*, and the two are distinguishable:
+
+| `mysql.blocking.blocker.details` | Meaning |
+|---|---|
+| `[{"thread_id":…,"session_id":…}, …]` | Blocked, by these sessions |
+| `[]` | Measured, and not blocked |
+| `""` (empty string) | Blocking is not measured on this engine/version |
+
+`mysql.blocking.blocker.count` is `0` for both of the latter two cases, since an integer cannot
+carry the distinction — check `mysql.blocking.blocker.details` to tell them apart. The
+`mysql.blocking.lock.*` and `mysql.blocking.object.*` attributes are empty strings when the session
+is not blocked and when blocking is not measured. See
+[COMPATIBILITY.md](./COMPATIBILITY.md#blocking-sessions) for the full matrix.
+
+A session that is idle inside an open transaction while holding a lock someone else wants fails
+every ordinary activity predicate, so it would never be sampled and the blocked session would name
+a blocker that resolves to nothing. Such sessions are therefore sampled as
+`mysql.session.status: idle_blocker`. They are not executing work, so consumers counting active
+sessions should exclude them. Their `db.query.text` is the last statement the session ran, which can
+be empty: Performance Schema records no statement text for some protocol commands, including the
+`COM_STMT_CLOSE` that ends every server-side prepared statement.
+
+Blocking needs no privilege beyond the `SELECT` on `performance_schema` above. The exact moment a
+lock wait began is only available from `information_schema.INNODB_TRX`, which requires the global
+`PROCESS` privilege, so `mysql.blocking.start_time` reports the start of the waiting *statement*
+instead — at or before the lock wait itself began. For elapsed wait time use
+`mysql.events_statements_current.timer_wait` on the same event, which is populated for blocked
+sessions without any extra consumer; `mysql.events_waits_current.timer_wait` is `0` for row-lock
+waits unless the consumer below is enabled.
+
 ### MySQL Requirements to enable log collection
 
 | Parameter                                | Value                            | Description                                         |

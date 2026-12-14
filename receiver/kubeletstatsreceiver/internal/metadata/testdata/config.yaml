@@ -13,15 +13,23 @@ all_set:
       enabled: true
     container.memory.available:
       enabled: true
+    container.memory.available@v1:
+      enabled: true
     container.memory.major_page_faults:
       enabled: true
     container.memory.page_faults:
       enabled: true
     container.memory.rss:
       enabled: true
+    container.memory.rss@v1:
+      enabled: true
     container.memory.usage:
       enabled: true
+    container.memory.usage@v1:
+      enabled: true
     container.memory.working_set:
+      enabled: true
+    container.memory.working_set@v1:
       enabled: true
     container.uptime:
       enabled: true
@@ -56,15 +64,23 @@ all_set:
       enabled: true
     k8s.node.memory.available:
       enabled: true
+    k8s.node.memory.available@v1:
+      enabled: true
     k8s.node.memory.major_page_faults:
       enabled: true
     k8s.node.memory.page_faults:
       enabled: true
     k8s.node.memory.rss:
       enabled: true
+    k8s.node.memory.rss@v1:
+      enabled: true
     k8s.node.memory.usage:
       enabled: true
+    k8s.node.memory.usage@v1:
+      enabled: true
     k8s.node.memory.working_set:
+      enabled: true
+    k8s.node.memory.working_set@v1:
       enabled: true
     k8s.node.network.errors:
       enabled: true
@@ -72,6 +88,10 @@ all_set:
     k8s.node.network.io:
       enabled: true
       attributes: ["interface","direction"]
+    k8s.node.pid.limit:
+      enabled: true
+    k8s.node.pid.usage:
+      enabled: true
     k8s.node.system_container.cpu.time:
       enabled: true
     k8s.node.system_container.cpu.usage:
@@ -96,9 +116,13 @@ all_set:
       enabled: true
     k8s.pod.filesystem.capacity:
       enabled: true
+    k8s.pod.filesystem.inode.used:
+      enabled: true
     k8s.pod.filesystem.usage:
       enabled: true
     k8s.pod.memory.available:
+      enabled: true
+    k8s.pod.memory.available@v1:
       enabled: true
     k8s.pod.memory.major_page_faults:
       enabled: true
@@ -108,9 +132,15 @@ all_set:
       enabled: true
     k8s.pod.memory.rss:
       enabled: true
+    k8s.pod.memory.rss@v1:
+      enabled: true
     k8s.pod.memory.usage:
       enabled: true
+    k8s.pod.memory.usage@v1:
+      enabled: true
     k8s.pod.memory.working_set:
+      enabled: true
+    k8s.pod.memory.working_set@v1:
       enabled: true
     k8s.pod.memory_limit_utilization:
       enabled: true
@@ -137,17 +167,7 @@ all_set:
     k8s.volume.inodes.used:
       enabled: true
   resource_attributes:
-    aws.volume.id:
-      enabled: true
     container.id:
-      enabled: true
-    fs.type:
-      enabled: true
-    gce.pd.name:
-      enabled: true
-    glusterfs.endpoints.name:
-      enabled: true
-    glusterfs.path:
       enabled: true
     k8s.container.name:
       enabled: true
@@ -166,8 +186,6 @@ all_set:
     k8s.volume.name:
       enabled: true
     k8s.volume.type:
-      enabled: true
-    partition:
       enabled: true
 reaggregate_set:
   metrics:
@@ -183,15 +201,23 @@ reaggregate_set:
       enabled: true
     container.memory.available:
       enabled: true
+    container.memory.available@v1:
+      enabled: true
     container.memory.major_page_faults:
       enabled: true
     container.memory.page_faults:
       enabled: true
     container.memory.rss:
       enabled: true
+    container.memory.rss@v1:
+      enabled: true
     container.memory.usage:
       enabled: true
+    container.memory.usage@v1:
+      enabled: true
     container.memory.working_set:
+      enabled: true
+    container.memory.working_set@v1:
       enabled: true
     container.uptime:
       enabled: true
@@ -226,15 +252,23 @@ reaggregate_set:
       enabled: true
     k8s.node.memory.available:
       enabled: true
+    k8s.node.memory.available@v1:
+      enabled: true
     k8s.node.memory.major_page_faults:
       enabled: true
     k8s.node.memory.page_faults:
       enabled: true
     k8s.node.memory.rss:
       enabled: true
+    k8s.node.memory.rss@v1:
+      enabled: true
     k8s.node.memory.usage:
       enabled: true
+    k8s.node.memory.usage@v1:
+      enabled: true
     k8s.node.memory.working_set:
+      enabled: true
+    k8s.node.memory.working_set@v1:
       enabled: true
     k8s.node.network.errors:
       enabled: true
@@ -242,6 +276,10 @@ reaggregate_set:
     k8s.node.network.io:
       enabled: true
       attributes: []
+    k8s.node.pid.limit:
+      enabled: true
+    k8s.node.pid.usage:
+      enabled: true
     k8s.node.system_container.cpu.time:
       enabled: true
     k8s.node.system_container.cpu.usage:
@@ -266,9 +304,13 @@ reaggregate_set:
       enabled: true
     k8s.pod.filesystem.capacity:
       enabled: true
+    k8s.pod.filesystem.inode.used:
+      enabled: true
     k8s.pod.filesystem.usage:
       enabled: true
     k8s.pod.memory.available:
+      enabled: true
+    k8s.pod.memory.available@v1:
       enabled: true
     k8s.pod.memory.major_page_faults:
       enabled: true
@@ -278,9 +320,15 @@ reaggregate_set:
       enabled: true
     k8s.pod.memory.rss:
       enabled: true
+    k8s.pod.memory.rss@v1:
+      enabled: true
     k8s.pod.memory.usage:
       enabled: true
+    k8s.pod.memory.usage@v1:
+      enabled: true
     k8s.pod.memory.working_set:
+      enabled: true
+    k8s.pod.memory.working_set@v1:
       enabled: true
     k8s.pod.memory_limit_utilization:
       enabled: true
@@ -307,17 +355,7 @@ reaggregate_set:
     k8s.volume.inodes.used:
       enabled: true
   resource_attributes:
-    aws.volume.id:
-      enabled: true
     container.id:
-      enabled: true
-    fs.type:
-      enabled: true
-    gce.pd.name:
-      enabled: true
-    glusterfs.endpoints.name:
-      enabled: true
-    glusterfs.path:
       enabled: true
     k8s.container.name:
       enabled: true
@@ -337,8 +375,6 @@ reaggregate_set:
       enabled: true
     k8s.volume.type:
       enabled: true
-    partition:
-      enabled: true
 none_set:
   metrics:
     container.cpu.time:
@@ -353,15 +389,23 @@ none_set:
       enabled: false
     container.memory.available:
       enabled: false
+    container.memory.available@v1:
+      enabled: false
     container.memory.major_page_faults:
       enabled: false
     container.memory.page_faults:
       enabled: false
     container.memory.rss:
       enabled: false
+    container.memory.rss@v1:
+      enabled: false
     container.memory.usage:
       enabled: false
+    container.memory.usage@v1:
+      enabled: false
     container.memory.working_set:
+      enabled: false
+    container.memory.working_set@v1:
       enabled: false
     container.uptime:
       enabled: false
@@ -396,15 +440,23 @@ none_set:
       enabled: false
     k8s.node.memory.available:
       enabled: false
+    k8s.node.memory.available@v1:
+      enabled: false
     k8s.node.memory.major_page_faults:
       enabled: false
     k8s.node.memory.page_faults:
       enabled: false
     k8s.node.memory.rss:
       enabled: false
+    k8s.node.memory.rss@v1:
+      enabled: false
     k8s.node.memory.usage:
       enabled: false
+    k8s.node.memory.usage@v1:
+      enabled: false
     k8s.node.memory.working_set:
+      enabled: false
+    k8s.node.memory.working_set@v1:
       enabled: false
     k8s.node.network.errors:
       enabled: false
@@ -412,6 +464,10 @@ none_set:
     k8s.node.network.io:
       enabled: false
       attributes: ["interface","direction"]
+    k8s.node.pid.limit:
+      enabled: false
+    k8s.node.pid.usage:
+      enabled: false
     k8s.node.system_container.cpu.time:
       enabled: false
     k8s.node.system_container.cpu.usage:
@@ -436,9 +492,13 @@ none_set:
       enabled: false
     k8s.pod.filesystem.capacity:
       enabled: false
+    k8s.pod.filesystem.inode.used:
+      enabled: false
     k8s.pod.filesystem.usage:
       enabled: false
     k8s.pod.memory.available:
+      enabled: false
+    k8s.pod.memory.available@v1:
       enabled: false
     k8s.pod.memory.major_page_faults:
       enabled: false
@@ -448,9 +508,15 @@ none_set:
       enabled: false
     k8s.pod.memory.rss:
       enabled: false
+    k8s.pod.memory.rss@v1:
+      enabled: false
     k8s.pod.memory.usage:
       enabled: false
+    k8s.pod.memory.usage@v1:
+      enabled: false
     k8s.pod.memory.working_set:
+      enabled: false
+    k8s.pod.memory.working_set@v1:
       enabled: false
     k8s.pod.memory_limit_utilization:
       enabled: false
@@ -477,17 +543,7 @@ none_set:
     k8s.volume.inodes.used:
       enabled: false
   resource_attributes:
-    aws.volume.id:
-      enabled: false
     container.id:
-      enabled: false
-    fs.type:
-      enabled: false
-    gce.pd.name:
-      enabled: false
-    glusterfs.endpoints.name:
-      enabled: false
-    glusterfs.path:
       enabled: false
     k8s.container.name:
       enabled: false
@@ -506,32 +562,10 @@ none_set:
     k8s.volume.name:
       enabled: false
     k8s.volume.type:
-      enabled: false
-    partition:
       enabled: false
 filter_set_include:
   resource_attributes:
-    aws.volume.id:
-      enabled: true
-      metrics_include:
-        - regexp: ".*"
     container.id:
-      enabled: true
-      metrics_include:
-        - regexp: ".*"
-    fs.type:
-      enabled: true
-      metrics_include:
-        - regexp: ".*"
-    gce.pd.name:
-      enabled: true
-      metrics_include:
-        - regexp: ".*"
-    glusterfs.endpoints.name:
-      enabled: true
-      metrics_include:
-        - regexp: ".*"
-    glusterfs.path:
       enabled: true
       metrics_include:
         - regexp: ".*"
@@ -568,39 +602,15 @@ filter_set_include:
       metrics_include:
         - regexp: ".*"
     k8s.volume.type:
-      enabled: true
-      metrics_include:
-        - regexp: ".*"
-    partition:
       enabled: true
       metrics_include:
         - regexp: ".*"
 filter_set_exclude:
   resource_attributes:
-    aws.volume.id:
-      enabled: true
-      metrics_exclude:
-        - strict: "aws.volume.id-val"
     container.id:
       enabled: true
       metrics_exclude:
         - strict: "container.id-val"
-    fs.type:
-      enabled: true
-      metrics_exclude:
-        - strict: "fs.type-val"
-    gce.pd.name:
-      enabled: true
-      metrics_exclude:
-        - strict: "gce.pd.name-val"
-    glusterfs.endpoints.name:
-      enabled: true
-      metrics_exclude:
-        - strict: "glusterfs.endpoints.name-val"
-    glusterfs.path:
-      enabled: true
-      metrics_exclude:
-        - strict: "glusterfs.path-val"
     k8s.container.name:
       enabled: true
       metrics_exclude:
@@ -637,7 +647,3 @@ filter_set_exclude:
       enabled: true
       metrics_exclude:
         - strict: "k8s.volume.type-val"
-    partition:
-      enabled: true
-      metrics_exclude:
-        - strict: "partition-val"

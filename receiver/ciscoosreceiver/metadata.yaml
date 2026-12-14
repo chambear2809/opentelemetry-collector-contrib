@@ -3069,7 +3069,8 @@ resource_attributes:
 status:
   class: receiver
   codeowners:
-    active: [dmitryax]
+    active: [etserend]
+    emeritus: [dmitryax]
   distributions: [contrib]
   stability:
     alpha: [metrics, logs]

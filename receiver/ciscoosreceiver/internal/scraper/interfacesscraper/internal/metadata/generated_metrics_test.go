@@ -110,126 +110,189 @@ func TestMetricsBuilder(t *testing.T) {
 			mb.RecordCiscoInterfaceAdminStatusDataPoint(ts, 1, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val", "network.interface.speed-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceAdminStatusDataPoint(ts, 3, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceAdminStatusDataPoint(ts+1, 3, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceAdminStatus.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfaceCounterDataPoint(ts, 1, "cisco.interface.counter.name-val", "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val", "network.interface.speed-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceCounterDataPoint(ts, 3, "cisco.interface.counter.name-val-2", "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceCounterDataPoint(ts+1, 3, "cisco.interface.counter.name-val-2", "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceCounter.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfaceErrdisabledDataPoint(ts, 1, "network.interface.name-val", "cisco.errdisabled.reason-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceErrdisabledDataPoint(ts, 3, "network.interface.name-val-2", "cisco.errdisabled.reason-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceErrdisabledDataPoint(ts+1, 3, "network.interface.name-val-2", "cisco.errdisabled.reason-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceErrdisabled.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfaceIoRateDataPoint(ts, 1, AttributeNetworkIoDirectionReceive, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val", "network.interface.speed-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceIoRateDataPoint(ts, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceIoRateDataPoint(ts+1, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceIoRate.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfacePacketRateDataPoint(ts, 1, AttributeNetworkIoDirectionReceive, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val", "network.interface.speed-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfacePacketRateDataPoint(ts, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfacePacketRateDataPoint(ts+1, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfacePacketRate.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfacePauseFramesDataPoint(ts, 1, "network.interface.name-val", AttributeNetworkIoDirectionReceive, "cisco.pause.type-val", "cisco.qos.priority-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfacePauseFramesDataPoint(ts, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.pause.type-val-2", "cisco.qos.priority-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfacePauseFramesDataPoint(ts+1, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.pause.type-val-2", "cisco.qos.priority-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfacePauseFrames.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfaceQosPolicyBytesDataPoint(ts, 1, "network.interface.name-val", AttributeNetworkIoDirectionReceive, "cisco.qos.class-val", "cisco.qos.action-val", "cisco.qos.drop.reason-val", "cisco.qos.source-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceQosPolicyBytesDataPoint(ts, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.qos.class-val-2", "cisco.qos.action-val-2", "cisco.qos.drop.reason-val-2", "cisco.qos.source-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceQosPolicyBytesDataPoint(ts+1, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.qos.class-val-2", "cisco.qos.action-val-2", "cisco.qos.drop.reason-val-2", "cisco.qos.source-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceQosPolicyBytes.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfaceQosPolicyPacketsDataPoint(ts, 1, "network.interface.name-val", AttributeNetworkIoDirectionReceive, "cisco.qos.class-val", "cisco.qos.action-val", "cisco.qos.drop.reason-val", "cisco.qos.source-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceQosPolicyPacketsDataPoint(ts, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.qos.class-val-2", "cisco.qos.action-val-2", "cisco.qos.drop.reason-val-2", "cisco.qos.source-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceQosPolicyPacketsDataPoint(ts+1, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.qos.class-val-2", "cisco.qos.action-val-2", "cisco.qos.drop.reason-val-2", "cisco.qos.source-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceQosPolicyPackets.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfaceQosQueueBytesDataPoint(ts, 1, "network.interface.name-val", AttributeNetworkIoDirectionReceive, "cisco.qos.queue-val", "cisco.qos.group-val", "cisco.qos.action-val", "cisco.qos.drop.reason-val", "cisco.qos.source-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceQosQueueBytesDataPoint(ts, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.qos.queue-val-2", "cisco.qos.group-val-2", "cisco.qos.action-val-2", "cisco.qos.drop.reason-val-2", "cisco.qos.source-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceQosQueueBytesDataPoint(ts+1, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.qos.queue-val-2", "cisco.qos.group-val-2", "cisco.qos.action-val-2", "cisco.qos.drop.reason-val-2", "cisco.qos.source-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceQosQueueBytes.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfaceQosQueuePacketsDataPoint(ts, 1, "network.interface.name-val", AttributeNetworkIoDirectionReceive, "cisco.qos.queue-val", "cisco.qos.group-val", "cisco.qos.action-val", "cisco.qos.drop.reason-val", "cisco.qos.source-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceQosQueuePacketsDataPoint(ts, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.qos.queue-val-2", "cisco.qos.group-val-2", "cisco.qos.action-val-2", "cisco.qos.drop.reason-val-2", "cisco.qos.source-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceQosQueuePacketsDataPoint(ts+1, 3, "network.interface.name-val-2", AttributeNetworkIoDirectionTransmit, "cisco.qos.queue-val-2", "cisco.qos.group-val-2", "cisco.qos.action-val-2", "cisco.qos.drop.reason-val-2", "cisco.qos.source-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceQosQueuePackets.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfaceSpeedDataPoint(ts, 1, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceSpeedDataPoint(ts, 3, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceSpeedDataPoint(ts+1, 3, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceSpeed.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoInterfaceUtilizationDataPoint(ts, 1, AttributeNetworkIoDirectionReceive, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoInterfaceUtilizationDataPoint(ts, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoInterfaceUtilizationDataPoint(ts+1, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2")
+				assert.Equal(t, 2, mb.metricCiscoInterfaceUtilization.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoL2StpBlockedPortsDataPoint(ts, 1, "cisco.l2.vlan-val", "network.interface.name-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoL2StpBlockedPortsDataPoint(ts, 3, "cisco.l2.vlan-val-2", "network.interface.name-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoL2StpBlockedPortsDataPoint(ts+1, 3, "cisco.l2.vlan-val-2", "network.interface.name-val-2")
+				assert.Equal(t, 2, mb.metricCiscoL2StpBlockedPorts.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoL2StpInstancesDataPoint(ts, 1, "cisco.l2.stp.state-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoL2StpInstancesDataPoint(ts, 3, "cisco.l2.stp.state-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoL2StpInstancesDataPoint(ts+1, 3, "cisco.l2.stp.state-val-2")
+				assert.Equal(t, 2, mb.metricCiscoL2StpInstances.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoL2StpTopologyChangesDataPoint(ts, 1, "cisco.l2.vlan-val", "network.interface.name-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoL2StpTopologyChangesDataPoint(ts, 3, "cisco.l2.vlan-val-2", "network.interface.name-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoL2StpTopologyChangesDataPoint(ts+1, 3, "cisco.l2.vlan-val-2", "network.interface.name-val-2")
+				assert.Equal(t, 2, mb.metricCiscoL2StpTopologyChanges.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoLacpErrorsDataPoint(ts, 1, "network.interface.name-val", "cisco.lacp.error.type-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoLacpErrorsDataPoint(ts, 3, "network.interface.name-val-2", "cisco.lacp.error.type-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoLacpErrorsDataPoint(ts+1, 3, "network.interface.name-val-2", "cisco.lacp.error.type-val-2")
+				assert.Equal(t, 2, mb.metricCiscoLacpErrors.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoLacpPacketsDataPoint(ts, 1, "network.interface.name-val", "cisco.lacp.packet.type-val", AttributeNetworkIoDirectionReceive)
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoLacpPacketsDataPoint(ts, 3, "network.interface.name-val-2", "cisco.lacp.packet.type-val-2", AttributeNetworkIoDirectionTransmit)
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoLacpPacketsDataPoint(ts+1, 3, "network.interface.name-val-2", "cisco.lacp.packet.type-val-2", AttributeNetworkIoDirectionTransmit)
+				assert.Equal(t, 2, mb.metricCiscoLacpPackets.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoPortChannelMemberStatusDataPoint(ts, 1, "cisco.port_channel.name-val", "network.interface.name-val", "cisco.port_channel.state-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoPortChannelMemberStatusDataPoint(ts, 3, "cisco.port_channel.name-val-2", "network.interface.name-val-2", "cisco.port_channel.state-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoPortChannelMemberStatusDataPoint(ts+1, 3, "cisco.port_channel.name-val-2", "network.interface.name-val-2", "cisco.port_channel.state-val-2")
+				assert.Equal(t, 2, mb.metricCiscoPortChannelMemberStatus.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoPortChannelStatusDataPoint(ts, 1, "cisco.port_channel.name-val", "cisco.port_channel.state-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoPortChannelStatusDataPoint(ts, 3, "cisco.port_channel.name-val-2", "cisco.port_channel.state-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoPortChannelStatusDataPoint(ts+1, 3, "cisco.port_channel.name-val-2", "cisco.port_channel.state-val-2")
+				assert.Equal(t, 2, mb.metricCiscoPortChannelStatus.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoScrapeCommandDurationDataPoint(ts, 1, "cisco.scrape.command.family-val", "cisco.scrape.command.outcome-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoScrapeCommandDurationDataPoint(ts, 3, "cisco.scrape.command.family-val-2", "cisco.scrape.command.outcome-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoScrapeCommandDurationDataPoint(ts+1, 3, "cisco.scrape.command.family-val-2", "cisco.scrape.command.outcome-val-2")
+				assert.Equal(t, 2, mb.metricCiscoScrapeCommandDuration.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoScrapeCommandErrorsDataPoint(ts, 1, "cisco.scrape.command.family-val", "cisco.scrape.error.type-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoScrapeCommandErrorsDataPoint(ts, 3, "cisco.scrape.command.family-val-2", "cisco.scrape.error.type-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoScrapeCommandErrorsDataPoint(ts+1, 3, "cisco.scrape.command.family-val-2", "cisco.scrape.error.type-val-2")
+				assert.Equal(t, 2, mb.metricCiscoScrapeCommandErrors.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
@@ -242,54 +305,81 @@ func TestMetricsBuilder(t *testing.T) {
 			mb.RecordCiscoTopologyNeighborInfoDataPoint(ts, 1, "cisco.topology.protocol-val", "network.interface.name-val", "cisco.topology.neighbor.name-val", "cisco.topology.neighbor.interface-val", "cisco.topology.neighbor.platform-val", "cisco.topology.neighbor.address-val", "network.peer.name-val", "network.peer.address-val", "network.protocol.name-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoTopologyNeighborInfoDataPoint(ts, 3, "cisco.topology.protocol-val-2", "network.interface.name-val-2", "cisco.topology.neighbor.name-val-2", "cisco.topology.neighbor.interface-val-2", "cisco.topology.neighbor.platform-val-2", "cisco.topology.neighbor.address-val-2", "network.peer.name-val-2", "network.peer.address-val-2", "network.protocol.name-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoTopologyNeighborInfoDataPoint(ts+1, 3, "cisco.topology.protocol-val-2", "network.interface.name-val-2", "cisco.topology.neighbor.name-val-2", "cisco.topology.neighbor.interface-val-2", "cisco.topology.neighbor.platform-val-2", "cisco.topology.neighbor.address-val-2", "network.peer.name-val-2", "network.peer.address-val-2", "network.protocol.name-val-2")
+				assert.Equal(t, 2, mb.metricCiscoTopologyNeighborInfo.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoTransceiverSensorDataPoint(ts, 1, "network.interface.name-val", "cisco.transceiver.sensor-val", "cisco.transceiver.lane-val", "cisco.transceiver.sensor.unit-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoTransceiverSensorDataPoint(ts, 3, "network.interface.name-val-2", "cisco.transceiver.sensor-val-2", "cisco.transceiver.lane-val-2", "cisco.transceiver.sensor.unit-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoTransceiverSensorDataPoint(ts+1, 3, "network.interface.name-val-2", "cisco.transceiver.sensor-val-2", "cisco.transceiver.lane-val-2", "cisco.transceiver.sensor.unit-val-2")
+				assert.Equal(t, 2, mb.metricCiscoTransceiverSensor.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoVpcConsistencyFailuresDataPoint(ts, 1, "cisco.vpc.check-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoVpcConsistencyFailuresDataPoint(ts, 3, "cisco.vpc.check-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoVpcConsistencyFailuresDataPoint(ts+1, 3, "cisco.vpc.check-val-2")
+				assert.Equal(t, 2, mb.metricCiscoVpcConsistencyFailures.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordCiscoVpcStatusDataPoint(ts, 1, "cisco.vpc.domain-val", "cisco.vpc.peer-val", "cisco.vpc.state-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordCiscoVpcStatusDataPoint(ts, 3, "cisco.vpc.domain-val-2", "cisco.vpc.peer-val-2", "cisco.vpc.state-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordCiscoVpcStatusDataPoint(ts+1, 3, "cisco.vpc.domain-val-2", "cisco.vpc.peer-val-2", "cisco.vpc.state-val-2")
+				assert.Equal(t, 2, mb.metricCiscoVpcStatus.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordSystemNetworkErrorsDataPoint(ts, 1, AttributeNetworkIoDirectionReceive, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val", "network.interface.speed-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordSystemNetworkErrorsDataPoint(ts, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordSystemNetworkErrorsDataPoint(ts+1, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				assert.Equal(t, 2, mb.metricSystemNetworkErrors.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordSystemNetworkInterfaceStatusDataPoint(ts, 1, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val", "network.interface.speed-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordSystemNetworkInterfaceStatusDataPoint(ts, 3, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordSystemNetworkInterfaceStatusDataPoint(ts+1, 3, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				assert.Equal(t, 2, mb.metricSystemNetworkInterfaceStatus.data.Gauge().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordSystemNetworkIoDataPoint(ts, 1, AttributeNetworkIoDirectionReceive, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val", "network.interface.speed-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordSystemNetworkIoDataPoint(ts, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordSystemNetworkIoDataPoint(ts+1, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				assert.Equal(t, 2, mb.metricSystemNetworkIo.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordSystemNetworkPacketCountDataPoint(ts, 1, AttributeNetworkIoDirectionReceive, AttributeNetworkPacketTypeUnicast, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val", "network.interface.speed-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordSystemNetworkPacketCountDataPoint(ts, 3, AttributeNetworkIoDirectionTransmit, AttributeNetworkPacketTypeMulticast, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordSystemNetworkPacketCountDataPoint(ts+1, 3, AttributeNetworkIoDirectionTransmit, AttributeNetworkPacketTypeMulticast, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				assert.Equal(t, 2, mb.metricSystemNetworkPacketCount.data.Sum().DataPoints().Len())
 			}
 			defaultMetricsCount++
 			allMetricsCount++
 			mb.RecordSystemNetworkPacketDroppedDataPoint(ts, 1, AttributeNetworkIoDirectionReceive, "network.interface.description-val", "network.interface.mac-val", "network.interface.name-val", "network.interface.speed-val")
 			if tt.name == "reaggregate_set" {
 				mb.RecordSystemNetworkPacketDroppedDataPoint(ts, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				// a different timestamp is a different key: must not merge with the above.
+				mb.RecordSystemNetworkPacketDroppedDataPoint(ts+1, 3, AttributeNetworkIoDirectionTransmit, "network.interface.description-val-2", "network.interface.mac-val-2", "network.interface.name-val-2", "network.interface.speed-val-2")
+				assert.Equal(t, 2, mb.metricSystemNetworkPacketDropped.data.Sum().DataPoints().Len())
 			}
 
 			rb := mb.NewResourceBuilder()
@@ -389,7 +479,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.admin.status"], "Found a duplicate in the metrics slice: cisco.interface.admin.status")
 						validatedMetrics["cisco.interface.admin.status"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Cisco interface administrative status (1 = administratively enabled, 0 = not administratively enabled)", mi.Description())
 						assert.Equal(t, "1", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -449,7 +541,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.counter"], "Found a duplicate in the metrics slice: cisco.interface.counter")
 						validatedMetrics["cisco.interface.counter"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The value of a Cisco interface-specific counter", mi.Description())
 						assert.Equal(t, "{count}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -502,7 +596,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.errdisabled"], "Found a duplicate in the metrics slice: cisco.interface.errdisabled")
 						validatedMetrics["cisco.interface.errdisabled"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Cisco interface err-disabled status (1 = err-disabled, 0 = not err-disabled)", mi.Description())
 						assert.Equal(t, "1", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -556,7 +652,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.io.rate"], "Found a duplicate in the metrics slice: cisco.interface.io.rate")
 						validatedMetrics["cisco.interface.io.rate"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The device-reported interface traffic rate", mi.Description())
 						assert.Equal(t, "bit/s", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -616,7 +714,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.packet.rate"], "Found a duplicate in the metrics slice: cisco.interface.packet.rate")
 						validatedMetrics["cisco.interface.packet.rate"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The device-reported interface packet rate", mi.Description())
 						assert.Equal(t, "{packet}/s", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -675,7 +775,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.pause.frames"], "Found a duplicate in the metrics slice: cisco.interface.pause.frames")
 						validatedMetrics["cisco.interface.pause.frames"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of Cisco interface pause frames", mi.Description())
 						assert.Equal(t, "{frame}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -740,7 +842,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.qos.policy.bytes"], "Found a duplicate in the metrics slice: cisco.interface.qos.policy.bytes")
 						validatedMetrics["cisco.interface.qos.policy.bytes"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of bytes matched, transmitted, marked, or dropped by a Cisco interface QoS policy", mi.Description())
 						assert.Equal(t, "By", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -809,7 +913,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.qos.policy.packets"], "Found a duplicate in the metrics slice: cisco.interface.qos.policy.packets")
 						validatedMetrics["cisco.interface.qos.policy.packets"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of packets matched, transmitted, marked, or dropped by a Cisco interface QoS policy", mi.Description())
 						assert.Equal(t, "{packet}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -881,7 +987,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.qos.queue.bytes"], "Found a duplicate in the metrics slice: cisco.interface.qos.queue.bytes")
 						validatedMetrics["cisco.interface.qos.queue.bytes"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of bytes transmitted, enqueued, or dropped by a Cisco interface QoS queue", mi.Description())
 						assert.Equal(t, "By", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -955,7 +1063,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.qos.queue.packets"], "Found a duplicate in the metrics slice: cisco.interface.qos.queue.packets")
 						validatedMetrics["cisco.interface.qos.queue.packets"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of packets transmitted, enqueued, or dropped by a Cisco interface QoS queue", mi.Description())
 						assert.Equal(t, "{packet}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -1015,7 +1125,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.speed"], "Found a duplicate in the metrics slice: cisco.interface.speed")
 						validatedMetrics["cisco.interface.speed"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The numeric line speed of a Cisco interface", mi.Description())
 						assert.Equal(t, "bit/s", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1068,7 +1180,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.interface.utilization"], "Found a duplicate in the metrics slice: cisco.interface.utilization")
 						validatedMetrics["cisco.interface.utilization"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Cisco interface traffic utilization as a ratio of line speed", mi.Description())
 						assert.Equal(t, "1", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1117,7 +1231,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.l2.stp.blocked_ports"], "Found a duplicate in the metrics slice: cisco.l2.stp.blocked_ports")
 						validatedMetrics["cisco.l2.stp.blocked_ports"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of Cisco spanning-tree blocked ports", mi.Description())
 						assert.Equal(t, "{port}", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1159,7 +1275,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.l2.stp.instances"], "Found a duplicate in the metrics slice: cisco.l2.stp.instances")
 						validatedMetrics["cisco.l2.stp.instances"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of Cisco spanning-tree instances", mi.Description())
 						assert.Equal(t, "{instance}", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1204,7 +1322,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.l2.stp.topology_changes"], "Found a duplicate in the metrics slice: cisco.l2.stp.topology_changes")
 						validatedMetrics["cisco.l2.stp.topology_changes"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of Cisco spanning-tree topology changes", mi.Description())
 						assert.Equal(t, "{change}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -1253,7 +1373,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.lacp.errors"], "Found a duplicate in the metrics slice: cisco.lacp.errors")
 						validatedMetrics["cisco.lacp.errors"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of Cisco LACP errors", mi.Description())
 						assert.Equal(t, "{error}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -1305,7 +1427,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.lacp.packets"], "Found a duplicate in the metrics slice: cisco.lacp.packets")
 						validatedMetrics["cisco.lacp.packets"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of Cisco LACP packets", mi.Description())
 						assert.Equal(t, "{packet}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -1357,7 +1481,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.port_channel.member.status"], "Found a duplicate in the metrics slice: cisco.port_channel.member.status")
 						validatedMetrics["cisco.port_channel.member.status"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Cisco port-channel member status (1 = bundled or up, 0 = not bundled)", mi.Description())
 						assert.Equal(t, "1", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1404,7 +1530,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.port_channel.status"], "Found a duplicate in the metrics slice: cisco.port_channel.status")
 						validatedMetrics["cisco.port_channel.status"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Cisco port-channel status (1 = up, 0 = down or suspended)", mi.Description())
 						assert.Equal(t, "1", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1449,7 +1577,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.scrape.command.duration"], "Found a duplicate in the metrics slice: cisco.scrape.command.duration")
 						validatedMetrics["cisco.scrape.command.duration"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Cisco receiver command execution duration", mi.Description())
 						assert.Equal(t, "s", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1496,7 +1626,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.scrape.command.errors"], "Found a duplicate in the metrics slice: cisco.scrape.command.errors")
 						validatedMetrics["cisco.scrape.command.errors"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Cisco receiver command execution errors", mi.Description())
 						assert.Equal(t, "{error}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -1590,7 +1722,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.topology.neighbor.info"], "Found a duplicate in the metrics slice: cisco.topology.neighbor.info")
 						validatedMetrics["cisco.topology.neighbor.info"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "LLDP, CDP, and fabric-link neighbor information.", mi.Description())
 						assert.Equal(t, "1", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1655,7 +1789,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.transceiver.sensor"], "Found a duplicate in the metrics slice: cisco.transceiver.sensor")
 						validatedMetrics["cisco.transceiver.sensor"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Digital optical monitoring sensor values, such as temperature, voltage, current, or optical receive/transmit power. The actual physical unit is in `cisco.transceiver.sensor.unit`.", mi.Description())
 						assert.Equal(t, "1", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1701,7 +1837,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.vpc.consistency.failures"], "Found a duplicate in the metrics slice: cisco.vpc.consistency.failures")
 						validatedMetrics["cisco.vpc.consistency.failures"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of Cisco vPC consistency failures", mi.Description())
 						assert.Equal(t, "{failure}", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1747,7 +1885,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["cisco.vpc.status"], "Found a duplicate in the metrics slice: cisco.vpc.status")
 						validatedMetrics["cisco.vpc.status"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Cisco vPC peer or member status (1 = up or consistent, 0 = down or inconsistent)", mi.Description())
 						assert.Equal(t, "1", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1805,7 +1945,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["system.network.errors"], "Found a duplicate in the metrics slice: system.network.errors")
 						validatedMetrics["system.network.errors"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of errors encountered", mi.Description())
 						assert.Equal(t, "{error}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -1864,7 +2006,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["system.network.interface.status"], "Found a duplicate in the metrics slice: system.network.interface.status")
 						validatedMetrics["system.network.interface.status"] = true
 						assert.Equal(t, pmetric.MetricTypeGauge, mi.Type())
-						assert.Equal(t, 1, mi.Gauge().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Gauge().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Gauge().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "Interface operational status (1 = up, 0 = not up)", mi.Description())
 						assert.Equal(t, "1", mi.Unit())
 						dp := mi.Gauge().DataPoints().At(0)
@@ -1924,7 +2068,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["system.network.io"], "Found a duplicate in the metrics slice: system.network.io")
 						validatedMetrics["system.network.io"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of bytes transmitted and received", mi.Description())
 						assert.Equal(t, "By", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -1991,7 +2137,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["system.network.packet.count"], "Found a duplicate in the metrics slice: system.network.packet.count")
 						validatedMetrics["system.network.packet.count"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of packets transmitted or received by direction and, when available, packet type", mi.Description())
 						assert.Equal(t, "{packet}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
@@ -2057,7 +2205,9 @@ func TestMetricsBuilder(t *testing.T) {
 						assert.False(t, validatedMetrics["system.network.packet.dropped"], "Found a duplicate in the metrics slice: system.network.packet.dropped")
 						validatedMetrics["system.network.packet.dropped"] = true
 						assert.Equal(t, pmetric.MetricTypeSum, mi.Type())
-						assert.Equal(t, 1, mi.Sum().DataPoints().Len())
+						// 2 points: the merged one above, plus one with a different timestamp that must not have merged with it.
+						assert.Equal(t, 2, mi.Sum().DataPoints().Len())
+						assert.Equal(t, ts+1, mi.Sum().DataPoints().At(1).Timestamp())
 						assert.Equal(t, "The number of packets dropped", mi.Description())
 						assert.Equal(t, "{packet}", mi.Unit())
 						assert.True(t, mi.Sum().IsMonotonic())
